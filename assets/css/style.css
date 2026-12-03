@@ -1878,3 +1878,9 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-text { max-width: 700px; }
 
 }
+.filter-empty {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  text-align: center;
+  padding: 30px 0;
+}

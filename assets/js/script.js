@@ -42,21 +42,31 @@ for (let i = 0; i < selectItems.length; i++) {
 // filter variables
 const filterItems = document.querySelectorAll("[data-filter-item]");
 
+const filterEmpty = document.querySelector("[data-filter-empty]");
+
 const filterFunc = function (selectedValue) {
+
+  let visibleCount = 0;
 
   for (let i = 0; i < filterItems.length; i++) {
 
-    if (selectedValue === "all") {
+    // a project can list several categories, separated by commas
+    const categories = filterItems[i].dataset.category.split(",").map(c => c.trim());
+
+    if (selectedValue === "all" || categories.includes(selectedValue)) {
       filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
+      visibleCount++;
     } else {
       filterItems[i].classList.remove("active");
     }
 
   }
 
+  if (filterEmpty) filterEmpty.hidden = visibleCount > 0;
+
 }
+
+
 
 // add event in all filter button items for large screen
 let lastClickedBtn = filterBtn[0];
